@@ -48,7 +48,7 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
 
-          const API_VERSION = 'v27.0';
+          const API_VERSION = 'v26.0';
           const ACCOUNT_ID = process.env.INSTAGRAM_ACCOUNT_ID;
           const TOKEN = process.env.INSTAGRAM_GRAPH_TOKEN;
 
@@ -124,7 +124,7 @@ jobs:
 
             const accountUrl =
               `${base}/${encodeURIComponent(ACCOUNT_ID)}` +
-              `?fields=followers_count,media_count`;
+              `?fields=followers_count,follows_count,media_count`;
 
             const insightsUrl =
               `${base}/${encodeURIComponent(ACCOUNT_ID)}/insights` +
@@ -138,10 +138,12 @@ jobs:
             ]);
 
             const followers = Number(account.followers_count);
+            const following = Number(account.follows_count);
             const posts = Number(account.media_count);
 
             if (
               !Number.isFinite(followers) ||
+              !Number.isFinite(following) ||
               !Number.isFinite(posts)
             ) {
               throw new Error('Invalid account statistics returned.');
@@ -165,6 +167,7 @@ jobs:
             const output = {
               data: {
                 followers,
+                following,
                 reach,
                 posts,
                 avgViews: Math.max(1, Math.round(reach * 0.13)),
@@ -189,6 +192,7 @@ jobs:
 
             console.log('Instagram statistics updated successfully.');
             console.log(`Followers: ${followers}`);
+            console.log(`Following: ${following}`);
             console.log(`Reach: ${reach}`);
             console.log(`Posts: ${posts}`);
           }
