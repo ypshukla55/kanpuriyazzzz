@@ -29,6 +29,11 @@ async function loadInstagramStats() {
     setStat('followers', Number(stats.followers));
     setStat('followers-value', Number(stats.followers));
     setStat('followers-compact', Number(stats.followers));
+    if (Number.isFinite(Number(stats.following))) {
+      setStat('following', Number(stats.following));
+      setStat('following-value', Number(stats.following));
+      setStat('following-compact', Number(stats.following));
+    }
     setStat('posts', Number(stats.posts));
     setStat('posts-value', Number(stats.posts));
     setStat('posts-compact', Number(stats.posts));
