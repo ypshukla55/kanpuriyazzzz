@@ -1,11 +1,12 @@
 {
   "data": {
-    "followers": 19519,
-    "following": 755,
-    "reach": 138,
+    "followers": 19505,
+    "following": 752,
+    "reach": 244,
     "posts": 3006,
-    "avgViews": 18,
+    "avgViews": 32,
     "engagement": 6.7,
-    "storyViews": 25
-  }
+    "storyViews": 44
+  },
+  "lastUpdated": "2026-12-22T15:23:43.122Z"
 }
